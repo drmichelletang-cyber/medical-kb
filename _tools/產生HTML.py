@@ -42,7 +42,7 @@ for dp,_,files in os.walk(ROOT):
         m=re.search(r"^#\s+(.+)$",body,re.M); title=m.group(1).strip() if m else base
         notes.append({"id":base,"folder":folder,"file":base,"title":title,"fm":fm,"body":body})
 
-order=[".","01 9S框架","02 老年醫學證據庫","03 臨床主題","_範本"]
+order=[".","01 9S框架","02 老年醫學證據庫","03 臨床主題","04 書籍筆記","_範本"]
 notes.sort(key=lambda n:((order.index(n["folder"]) if n["folder"] in order else 99), n["file"]))
 data=json.dumps(notes,ensure_ascii=False)
 
@@ -147,8 +147,8 @@ const NOTES=__DATA__;
 const byId={},aliasIdx={};
 NOTES.forEach(n=>{byId[n.id]=n;[n.file,n.title].concat(n.fm.aliases||[]).forEach(k=>{if(k)aliasIdx[String(k).trim().toLowerCase()]=n.id;});});
 function resolve(t){return aliasIdx[String(t).trim().toLowerCase()]||null;}
-const GROUPS=[".","01 9S框架","02 老年醫學證據庫","03 臨床主題","_範本"];
-const GLABEL={".":"入口 · 索引","01 9S框架":"9S 框架","02 老年醫學證據庫":"老年醫學證據庫","03 臨床主題":"臨床主題","_範本":"範本"};
+const GROUPS=[".","01 9S框架","02 老年醫學證據庫","03 臨床主題","04 書籍筆記","_範本"];
+const GLABEL={".":"入口 · 索引","01 9S框架":"9S 框架","02 老年醫學證據庫":"老年醫學證據庫","03 臨床主題":"臨床主題","04 書籍筆記":"書籍筆記","_範本":"範本"};
 function vclass(n){if(n.fm.type==="evidence"||n.fm.type==="topic")return n.fm.verified===true?"v":"u";return "n";}
 const okEv=NOTES.filter(n=>n.fm.type==="evidence"&&n.fm.verified===true).length;
 const pending=NOTES.filter(n=>n.fm.verified===false&&n.folder!=="_範本").length;
